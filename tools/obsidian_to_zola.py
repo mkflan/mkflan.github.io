@@ -215,7 +215,8 @@ def main():
     conv = Converter(note, slug)
     body = conv.convert(body)
 
-    series, tags = as_list(props.get("series")), as_list(props.get("tags"))
+    # `tags` is deliberately ignored: it classifies notes inside the Obsidian vault, not posts
+    series = as_list(props.get("series"))
     lines = ["+++", f"title = {toml_str(title)}", f"date = {pick_date(props, note)}"]
     if props.get("description"):
         lines.append(f"description = {toml_str(props['description'])}")
@@ -223,8 +224,6 @@ def main():
         lines.append("draft = true")
     if series:
         lines += ["", "[taxonomies]", f"series = {toml_list(series[:1])}"]
-    if tags:
-        lines += ["", "[extra]", f"tags = {toml_list(tags)}"]
     post = "\n".join(lines + ["+++", "", body.rstrip() + "\n"])
 
     dest = POSTS / f"{slug}.md"
