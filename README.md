@@ -38,7 +38,6 @@ title: My Post          # defaults to the first "# Heading", then the file name
 date: 2026-11-20        # defaults to `created`, then the file's modified date
 description: One line.
 series: Building a Tiny Emulator
-tags: [rust, emulation]
 draft: true             # keeps it out of the published site
 ---
 ```
@@ -47,7 +46,7 @@ What gets converted:
 
 | In Obsidian | On the site |
 |---|---|
-| YAML properties | TOML front matter (`series` becomes a series, `tags` go in `extra.tags`) |
+| YAML properties | TOML front matter (`series` becomes a series; `tags` and any other properties are ignored) |
 | `[[Other Post]]`, `[[Post#Heading\|text]]` | Zola internal links, checked at build time |
 | `[[Note]]` that isn't a published post | plain text, with a warning |
 | `![[image.png]]`, `![[image.png\|300]]` | copied image, with width if given |
